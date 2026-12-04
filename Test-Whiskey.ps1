@@ -64,7 +64,6 @@ $pester4Tests = @(
     'Install-WhiskeyDotNetSdk.Tests.ps1',
     'Invoke-WhiskeyDotNetCommand.Tests.ps1',
     'Invoke-WhiskeyPipelineTask.Tests.ps1',
-    'LoadTask.Tests.ps1',
     'PublishPowerShellModule.Tests.ps1',
     'Resolve-WhiskeyDotnetSdkVersion.Tests.ps1',
     'Resolve-WhiskeyNodeModulePath.Tests.ps1',
@@ -72,7 +71,6 @@ $pester4Tests = @(
     'Resolve-WhiskeyRelativePath.Tests.ps1',
     'Set-WhiskeyBuildStatus.Tests.ps1',
     'Set-WhiskeyMSBuildConfiguration.Tests.ps1',
-    'SetVariable.Tests.ps1',
     'SetVariableFromPowerShellDataFile.Tests.ps1',
     'SetVariableFromXml.Tests.ps1',
     'Uninstall-WhiskeyPowerShellModule.Tests.ps1'
