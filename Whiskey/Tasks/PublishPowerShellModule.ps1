@@ -1,7 +1,8 @@
 
 function Publish-WhiskeyPowerShellModule
 {
-    [Whiskey.Task('PublishPowerShellModule')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'PublishPowerShellModule')]
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', '')]
     [CmdletBinding()]
     param(

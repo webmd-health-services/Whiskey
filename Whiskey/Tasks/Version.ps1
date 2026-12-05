@@ -2,8 +2,10 @@
 function Set-WhiskeyVersion
 {
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Version')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:DefaultParameterName', 'Version')]
     [Diagnostics.CodeAnalysis.SuppressMessage('PSAvoidUsingPlainTextForPassword', '')]
-    [Whiskey.Task('Version', DefaultParameterName='Version')]
     [Whiskey.RequiresPowerShellModule('ProGetAutomation',
                                         Version='3.*',
                                         VersionParameterName='ProGetAutomationVersion',

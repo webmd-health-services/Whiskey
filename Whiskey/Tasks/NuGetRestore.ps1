@@ -2,8 +2,11 @@
 function Restore-WhiskeyNuGetPackage
 {
     [CmdletBinding()]
-    [Whiskey.Task('NuGetRestore', Platform='Windows', Obsolete,
-        ObsoleteMessage='The "NuGetRestore" task is obsolete. It will be removed in a future version of Whiskey. Please use "nuget" commands instead.')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'NuGetRestore')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
+    [Obsolete('The "NuGetRestore" task is obsolete. It will be removed in a future version of Whiskey. Please use ' +
+        '"nuget" commands instead.')]
     [Whiskey.RequiresNuGetPackage('NuGet.CommandLine', Version='6.14.*', PathParameterName='NuGetPath')]
     param(
         [Parameter(Mandatory)]

@@ -1,7 +1,8 @@
 function Invoke-WhiskeyParallelTask
 {
     [CmdletBinding()]
-    [Whiskey.Task('Parallel')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Parallel')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context] $TaskContext,

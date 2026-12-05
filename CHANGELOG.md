@@ -3,7 +3,72 @@
 
 # Whiskey Changelog
 
+## 0.67.0
+
+### Upgrade Instructions
+
+There's a new way for Whiskey task authors to define Whiskey tasks using .NET's native Managed Extensibility Framework
+(MEF) instead of Whiskey's `Whiskey.TaskAttribute` attribute. Using MEF will allow module authors to ship Whiskey tasks
+without having a dependency on Whiskey. It also allows Whiskey to ship with less compiled code, which improves the
+experience of using different versions of Whiskey in the same PowerShell session.
+
+To upgrade, remove usages of the `[Whiskey.Task('TASK_NAME')]` attribute and add a single
+`[ComponentModel.Composition.Export('Whiskey.Task')]`, which marks your function as a Whiskey task. The task's name and
+each property on the `[Whiskey.TaskAttribute]` must be replaced with an
+`[ComponentModel.Composition.ExportMetadataAttribute]` attribute, where the attribute name is
+`Whiskey:TASK_ATTRIBUTE_PROPERTY_NAME` and the value is the value. Use `Whiskey:TaskName` to set the task name. If no
+task name is set, the function name will be used. The `Obsolete` and `ObsoleteMessage` `Whiskey.TaskAttribute`
+properties should be replaced with .NET's `[Obsolete()]` attribute.
+
+```powershell
+function Invoke-SomeTask
+{
+    [CmdletBinding()]
+    # Always necessary for Whiskey to find your function/cmdlet.
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+
+    # Replaces [Whiskey.Task('SomeTask')], i.e. sets the task name:
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'SomeTask')]
+
+    # Replaces [Whiskey.Task('SomeTask', Aliases=('SomeTaskAlias1','SomeTaskAlias2'))], i.e. sets task name aliases:
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', ('SomeTaskAlias1','SomeTaskAlias2'))]
+
+    # Replaces [Whiskey.Task('SomeTask', DefaultParameterName='SomeParameter')], i.e. sets the task's default parameter:
+    [ComponentModel.Composition.ExportMetadata('Whiskey:DefaultParameterName', 'SomeParameter')]
+
+    # Replaces [Whiskey.Task('SomeTask', Platform='Windows')], i.e. sets the task's platform:
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
+
+    # Replaces [Whiskey.Task('SomeTask', SupportsClean)], i.e. sets if the task supports clean mode:
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+
+    # Replaces [Whiskey.Task('SomeTask', SupportsInitialize)], i.e. sets if the task supports initialize mode:
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
+
+    # Replaces [Whiskey.Task('SomeTask', Obsolete, ObsoleteMessage='Use "SomeOtherTask instead.')], i.e. marke the task
+    # as obsolete.
+    [Obsolete('Use "SomeOtherTask" instead.')]
+    param(
+    )
+}
+```
+
+### Deprecated
+
+Whiskey's `Whiskey.TaskAttribute` attribute class for defining and configuring Whiskey tasks. See [Whiskey's "Writing
+Tasks" documentation](https://github.com/webmd-health-services/Whiskey/wiki/Writing-Tasks) for instructions on how to
+define Whiskey tasks.
+
+### Changed
+
+Whiskey now uses .NET's Managed Extensibility Framework to define and configure Whiskey tasks instead of its
+`[Whiskey.TaskAttribute]` class. See [Whiskey's "Writing Tasks"
+documentation](https://github.com/webmd-health-services/Whiskey/wiki/Writing-Tasks) for instructions on how to define
+Whiskey tasks.
+
 ## 0.66.0
+
+> Released 21 Sep 2026
 
 ### Added
 

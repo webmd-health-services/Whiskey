@@ -2,7 +2,10 @@
 function Publish-WhiskeyBuildMasterBuild
 {
     [CmdletBinding()]
-    [Whiskey.Task('PublishBuildMasterBuild', Aliases='PublishBuildMasterPackage')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'PublishBuildMasterBuild')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', 'PublishBuildMasterPackage')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:WarnWhenUsingAlias', $true)]
     [Whiskey.RequiresPowerShellModule('BuildMasterAutomation',
         Version='5.*',
         VersionParameterName='BuildMasterAutomationVersion')]

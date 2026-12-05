@@ -18,7 +18,7 @@ function Invoke-WhiskeyNpmCommand
 
         function MyTask
         {
-            [Whiskey.Task('MyTask')]
+            [ComponentModel.Composition.Export('Whiskey.Task')]
             [Whiskey.RequiresTool('Node', PathParameterName='NodePath')]
             param(
             )

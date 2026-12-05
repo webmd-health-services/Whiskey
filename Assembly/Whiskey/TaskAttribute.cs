@@ -2,6 +2,7 @@
 
 namespace Whiskey
 {
+    [Obsolete("See https://github.com/webmd-health-services/Whiskey/wiki/Writing-Tasks for new pattern.")]
     public sealed class TaskAttribute : Attribute
     {
         public TaskAttribute(string name)

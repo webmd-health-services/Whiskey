@@ -2,7 +2,10 @@
 function Set-WhiskeyTaskDefaults
 {
     [CmdletBinding()]
-    [Whiskey.Task('TaskDefaults',SupportsClean,SupportsInitialize)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'TaskDefaults')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

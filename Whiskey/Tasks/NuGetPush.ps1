@@ -1,11 +1,15 @@
 
 function Publish-WhiskeyNuGetPackage
 {
-    [Whiskey.Task('NuGetPush', Platform='Windows', Aliases=('PublishNuGetLibrary','PublishNuGetPackage'),
-        WarnWhenUsingAlias, Obsolete,
-        ObsoleteMessage='The "NuGetPush" task is obsolete. It will be removed in a future version of Whiskey. Please use "nuget" commands instead.')]
-    [Whiskey.RequiresNuGetPackage('NuGet.CommandLine', Version='6.14.*', PathParameterName='NuGetPath')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'NuGetPush')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', ('PublishNuGetLibrary','PublishNuGetPackage'))]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:WarnWhenUsingAlias', $true)]
+    [Obsolete('The "NuGetPush" task is obsolete. It will be removed in a future version of Whiskey. Please use ' +
+        '"nuget" commands instead.')]
+    [Whiskey.RequiresNuGetPackage('NuGet.CommandLine', Version='6.14.*', PathParameterName='NuGetPath')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

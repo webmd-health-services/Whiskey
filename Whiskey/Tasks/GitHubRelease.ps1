@@ -2,7 +2,8 @@
 function New-WhiskeyGitHubRelease
 {
     [CmdletBinding()]
-    [Whiskey.Task('GitHubRelease')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'GitHubRelease')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
@@ -145,8 +146,8 @@ function New-WhiskeyGitHubRelease
         foreach( $asset in $TaskParameter['Assets'] )
         {
             $basePropertyName = 'Assets[{0}]' -f $assetIdx++
-            $assetPath = 
-                $asset['Path'] | 
+            $assetPath =
+                $asset['Path'] |
                 Resolve-WhiskeyTaskPath -TaskContext $TaskContext `
                                         -PropertyName ('{0}.Path:' -f $basePropertyName) `
                                         -PathType File `
@@ -158,7 +159,7 @@ function New-WhiskeyGitHubRelease
             }
 
             $assetName = $asset['Name']
-            if( -not $assetName ) 
+            if( -not $assetName )
             {
                 $assetName = $assetPath | Split-Path -Leaf
             }

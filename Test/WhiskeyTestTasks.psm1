@@ -4,7 +4,8 @@ $lastTaskBoundParameters = $null
 
 function AliasedTask
 {
-    [Whiskey.Task('AliasedTask',Aliases=('OldAliasedTaskName','AnotherOldAliasedTaskName'))]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', ('OldAliasedTaskName','AnotherOldAliasedTaskName'))]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -13,7 +14,7 @@ function AliasedTask
 
 function AlternateStandardParameterNamesTask
 {
-    [Whiskey.Task('AlternateStandardParameterNamesTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         $Context,
         $Parameter
@@ -23,7 +24,7 @@ function AlternateStandardParameterNamesTask
 
 function BuildOnlyTask
 {
-    [Whiskey.Task('BuildOnlyTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -32,7 +33,7 @@ function BuildOnlyTask
 
 function CapturesCommonPreferencesTask
 {
-    [Whiskey.Task('CapturesCommonPreferencesTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding(SupportsShouldProcess)]
     param(
     )
@@ -51,9 +52,20 @@ function Clear-LastTaskBoundParameter
     $script:lastTaskBoundParameters = $null
 }
 
+function DefaultParameterNameTask
+{
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:DefaultParameterName', 'TheDefaultParam')]
+    param(
+        [String] $TheDefaultParam
+    )
+}
+
 function DuplicateAliasTask1
 {
-    [Whiskey.Task('DuplicateAliasTask1',Aliases=('DuplicateAliasTask'),WarnWhenUsingAlias)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', 'DuplicateAliasTask')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:WarnWhenUsingAlias', $true)]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -62,7 +74,9 @@ function DuplicateAliasTask1
 
 function DuplicateAliasTask2
 {
-    [Whiskey.Task('DuplicateAliasTask2',Aliases=('DuplicateAliasTask'),WarnWhenUsingAlias)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', 'DuplicateAliasTask')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:WarnWhenUsingAlias', $true)]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -71,7 +85,8 @@ function DuplicateAliasTask2
 
 function DuplicateTask1
 {
-    [Whiskey.Task('DuplicateTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'DuplicateTask')]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -80,7 +95,8 @@ function DuplicateTask1
 
 function DuplicateTask2
 {
-    [Whiskey.Task('DuplicateTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'DuplicateTask')]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -89,7 +105,7 @@ function DuplicateTask2
 
 function FailingTask
 {
-    [Whiskey.Task('FailingTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter,
@@ -106,7 +122,8 @@ function Get-LastTaskBoundParameter
 
 function LinuxOnlyTask
 {
-    [Whiskey.Task('LinuxOnlyTask',Platform='Linux')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Linux')]
     [CmdletBinding()]
     param(
         [Whiskey.Context]$TaskContext,
@@ -116,7 +133,8 @@ function LinuxOnlyTask
 
 function MacOSOnlyTask
 {
-    [Whiskey.Task('MacOSOnlyTask',Platform='MacOS')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'MacOS')]
     [CmdletBinding()]
     param(
         [Whiskey.Context]$TaskContext,
@@ -126,7 +144,8 @@ function MacOSOnlyTask
 
 function NamedParametersTask
 {
-    [Whiskey.Task('NamedParametersTask',SupportsClean)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
     [CmdletBinding()]
     param(
         [String]$Yolo,
@@ -146,7 +165,7 @@ function NamedParametersTask
 function NoOpTask
 {
     [CmdletBinding()]
-    [Whiskey.Task('NoOpTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -157,7 +176,9 @@ function NoOpTask
 
 function ObsoleteAliasTask
 {
-    [Whiskey.Task('ObsoleteAliasTask',Aliases=('OldObsoleteAliasTaskName'),WarnWhenUsingAlias)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', 'OldObsoleteAliasTaskName')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:WarnWhenUsingAlias', $true)]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -166,7 +187,8 @@ function ObsoleteAliasTask
 
 function ObsoleteTask
 {
-    [Whiskey.Task('ObsoleteTask',Obsolete)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [Obsolete()]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -175,7 +197,8 @@ function ObsoleteTask
 
 function ObsoleteWithCustomMessageTask
 {
-    [Whiskey.Task('ObsoleteWithCustomMessageTask',Obsolete,ObsoleteMessage='Use the NonObsoleteTask instead.')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [Obsolete('Use the NonObsoleteTask instead.')]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -184,7 +207,7 @@ function ObsoleteWithCustomMessageTask
 
 function ParameterValueFromVariableTask
 {
-    [Whiskey.Task('ParameterValueFromVariableTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ParameterValueFromVariable('WHISKEY_ENVIRONMENT')]
         [String]$Environment
@@ -195,7 +218,7 @@ function ParameterValueFromVariableTask
 
 function ParameterValueFromVariablePropertyTask
 {
-    [Whiskey.Task('ParameterValueFromVariablePropertyTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ParameterValueFromVariable('WHISKEY_ENVIRONMENT.Length')]
         [String]$Environment
@@ -206,7 +229,8 @@ function ParameterValueFromVariablePropertyTask
 
 function RequiresNodeTask
 {
-    [Whiskey.Task('RequiresNodeTask',SupportsClean)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
     [Whiskey.RequiresTool('Node',PathParameterName='NodePath')]
     [CmdletBinding()]
     param(
@@ -222,7 +246,8 @@ function RequiresNodeFailingTask
     A task that requires a tool to be intalled (Node) but fails when run. Use this to test that tools get installed even
     if a task doesn't run (i.e. during Clean and Initialize modes).
     #>
-    [Whiskey.Task('RequiresNodeFailingTask',SupportsClean)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
     [Whiskey.RequiresTool('Node',PathParameterName='NodePath')]
     [CmdletBinding()]
     param(
@@ -235,7 +260,9 @@ function RequiresNodeFailingTask
 
 function SupportsCleanAndInitializeTask
 {
-    [Whiskey.TaskAttribute('SupportsCleanAndInitializeTask',SupportsClean,SupportsInitialize)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -244,7 +271,8 @@ function SupportsCleanAndInitializeTask
 
 function SupportsCleanTask
 {
-    [Whiskey.TaskAttribute('SupportsCleanTask',SupportsClean)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -253,7 +281,8 @@ function SupportsCleanTask
 
 function SupportsInitializeTask
 {
-    [Whiskey.TaskAttribute('SupportsInitializeTask',SupportsInitialize)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter
@@ -262,7 +291,7 @@ function SupportsInitializeTask
 
 function ValidateMandatoryDirectoryTask
 {
-    [Whiskey.Task('ValidateMandatoryDirectoryTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(Mandatory,PathType='Directory')]
         [String]$Path
@@ -273,7 +302,7 @@ function ValidateMandatoryDirectoryTask
 
 function ValidateMandatoryFilesTask
 {
-    [Whiskey.Task('ValidateMandatoryFilesTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(Mandatory,PathType='File')]
         [String[]]$Path
@@ -284,7 +313,7 @@ function ValidateMandatoryFilesTask
 
 function ValidateMandatoryFileTask
 {
-    [Whiskey.Task('ValidateMandatoryFileTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(Mandatory,PathType='File')]
         [String]$Path
@@ -295,7 +324,7 @@ function ValidateMandatoryFileTask
 
 function ValidateOptionalFileTask
 {
-    [Whiskey.Task('ValidateOptionalFileTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(PathType='File')]
         [String]$Path
@@ -306,7 +335,7 @@ function ValidateOptionalFileTask
 
 function ValidateMandatoryNonexistentFileTask
 {
-    [Whiskey.Task('ValidateMandatoryNonexistentFileTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(Mandatory,PathType='File',AllowNonexistent)]
         [String]$Path
@@ -317,7 +346,7 @@ function ValidateMandatoryNonexistentFileTask
 
 function ValidateMandatoryNonexistentFilesTask
 {
-    [Whiskey.Task('ValidateMandatoryNonexistentFilesTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(Mandatory,PathType='File',AllowNonexistent)]
         [String[]]$Path
@@ -328,7 +357,7 @@ function ValidateMandatoryNonexistentFilesTask
 
 function ValidateMandatoryPathTask
 {
-    [Whiskey.Task('ValidateMandatoryPathTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(Mandatory)]
         [String]$Path
@@ -339,7 +368,7 @@ function ValidateMandatoryPathTask
 
 function ValidateOptionalNonexistentPathTask
 {
-    [Whiskey.Task('ValidateOptionalNonexistentPathTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath(AllowNonexistent)]
         [String]$Path
@@ -350,7 +379,7 @@ function ValidateOptionalNonexistentPathTask
 
 function ValidateOptionalPathsTask
 {
-    [Whiskey.Task('ValidateOptionalPathsTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath()]
         [String[]]$Path
@@ -361,7 +390,7 @@ function ValidateOptionalPathsTask
 
 function ValidateOptionalPathTask
 {
-    [Whiskey.Task('ValidateOptionalPathTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [Whiskey.Tasks.ValidatePath()]
         [String]$Path
@@ -372,7 +401,8 @@ function ValidateOptionalPathTask
 
 function WindowsOnlyTask
 {
-    [Whiskey.Task('WindowsOnlyTask',Platform='Windows')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
     [CmdletBinding()]
     param(
         [Whiskey.Context]$TaskContext,
@@ -382,7 +412,8 @@ function WindowsOnlyTask
 
 function WindowsAndLinuxTask
 {
-    [Whiskey.Task('WindowsAndLinuxTask',Platform='Windows,Linux')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows,Linux')]
     [CmdletBinding()]
     param(
         [Whiskey.Context]$TaskContext,
@@ -392,7 +423,7 @@ function WindowsAndLinuxTask
 
 function WrapsNoOpTask
 {
-    [Whiskey.Task('WrapsNoOpTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         [Whiskey.Context]$TaskContext,
@@ -404,7 +435,7 @@ function WrapsNoOpTask
 
 function SetStrictModeViolationTask
 {
-    [Whiskey.Task('SetStrictModeViolationTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
     )
@@ -417,7 +448,7 @@ function SetStrictModeViolationTask
 
 function CommandNotFoundTask
 {
-    [Whiskey.Task('CommandNotFoundTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
     )
@@ -430,7 +461,7 @@ function CommandNotFoundTask
 
 function CmdletErrorActionStopTask
 {
-    [Whiskey.Task('CmdletErrorActionStopTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         $Path = '4lkdfmlfu9jdsfkj09'
@@ -441,7 +472,7 @@ function CmdletErrorActionStopTask
 
 function CreateMissingFileTask
 {
-    [Whiskey.Task('CreateMissingFileTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         $TaskContext,
@@ -463,7 +494,7 @@ function CreateMissingFileTask
 
 function CreateMissingDirectoryTask
 {
-    [Whiskey.Task('CreateMissingDirectoryTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         $TaskContext,
@@ -484,7 +515,7 @@ function CreateMissingDirectoryTask
 
 function CreateMissingItemwithPathTypeMissingTask
 {
-    [Whiskey.Task('CreateMissingItemwithPathTypeMissingTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         [Whiskey.Tasks.ValidatePath(Mandatory,AllowNonexistent,Create)]
@@ -494,7 +525,7 @@ function CreateMissingItemwithPathTypeMissingTask
 
 function WrappedTask
 {
-    [Whiskey.Task('WrappedTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         $TaskContext,
@@ -509,7 +540,7 @@ function WrappedTask
 
 function NestedTask
 {
-    [Whiskey.Task('NestedTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         $TaskContext,
@@ -526,7 +557,7 @@ function NestedTask
 
 function ValidatePathWithGlobTask
 {
-    [Whiskey.Task('ValidatePathWithGlobTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         [Whiskey.Tasks.ValidatePath(UseGlob,GlobExcludeParameter='Exclude')]
@@ -538,7 +569,7 @@ function ValidatePathWithGlobTask
 
 function ValidateSinglePathWithGlobTask
 {
-    [Whiskey.Task('ValidateSinglePathWithGlobTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         [Whiskey.Tasks.ValidatePath(UseGlob,GlobExcludeParameter='Exclude')]
@@ -550,7 +581,7 @@ function ValidateSinglePathWithGlobTask
 
 function TaskWithParameterAliases
 {
-    [Whiskey.Task('TaskWithParameterAliases')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     [CmdletBinding()]
     param(
         [Alias('OldOne')]
@@ -565,7 +596,7 @@ function TaskWithParameterAliases
 
 function GenerateOutputTask
 {
-    [Whiskey.Task('GenerateOutputTask')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [String]$Output
     )
@@ -573,10 +604,10 @@ function GenerateOutputTask
     $Output
 }
 
-function GenerateOutpuTaskWithCmdletBinding
+function GenerateOutputTaskWithCmdletBinding
 {
     [CmdletBinding()]
-    [Whiskey.Task('GenerateOutputTaskWithCmdletBinding')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
         [String]$Output
     )
@@ -587,7 +618,7 @@ function GenerateOutpuTaskWithCmdletBinding
 function RunsCommandThatSetsLastExitCodeTo1
 {
     [CmdletBinding()]
-    [Whiskey.Task('RunsCommandThatSetsLastExitCodeTo1')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
     param(
     )
 
@@ -605,7 +636,8 @@ function RunsCommandThatSetsLastExitCodeTo1
 
 function AliasedTaskWithMandatoryParameter
 {
-    [Whiskey.Task('AliasedTaskWithMandatoryParameter',Aliases='AliasedTaskWithMandatoryParameter2')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Aliases', 'AliasedTaskWithMandatoryParameter2')]
     param(
         [Whiskey.Context]$TaskContext,
         [hashtable]$TaskParameter,
@@ -624,3 +656,10 @@ function AliasedTaskWithMandatoryParameter
     }
 }
 
+function Invoke-TaskWithDifferentCommandName
+{
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'TaskWithDifferentCommandName')]
+    param(
+    )
+}

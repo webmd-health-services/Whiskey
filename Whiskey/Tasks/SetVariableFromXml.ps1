@@ -1,8 +1,9 @@
 
 function Set-WhiskeyVariableFromXml
 {
-    [Whiskey.Task('SetVariableFromXml')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'SetVariableFromXml')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

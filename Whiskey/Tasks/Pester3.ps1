@@ -1,10 +1,12 @@
 
 function Invoke-WhiskeyPester3Task
 {
-    [Whiskey.Task('Pester3',Platform='Windows', Obsolete,
-                  ObsoleteMessage='The "Pester3" task is obsolete and is no longer supported.')]
-    [Whiskey.RequiresPowerShellModule('Pester', ModuleInfoParameterName='PesterModuleInfo', Version='3.*', SkipImport)]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Pester3')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
+    [Obsolete('The "Pester3" task is obsolete and is no longer supported.')]
+    [Whiskey.RequiresPowerShellModule('Pester', ModuleInfoParameterName='PesterModuleInfo', Version='3.*', SkipImport)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

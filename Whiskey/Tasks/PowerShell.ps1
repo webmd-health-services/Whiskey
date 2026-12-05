@@ -1,8 +1,12 @@
 
 function Invoke-WhiskeyPowerShell
 {
-    [Whiskey.Task('PowerShell', SupportsClean, SupportsInitialize, DefaultParameterName='ScriptBlock')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'PowerShell')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:DefaultParameterName', 'ScriptBlock')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context] $TaskContext,

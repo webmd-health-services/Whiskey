@@ -2,7 +2,10 @@
  function Invoke-WhiskeyPipelineTask
 {
     [CmdletBinding()]
-    [Whiskey.Task('Pipeline',SupportsClean,SupportsInitialize)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Pipeline')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

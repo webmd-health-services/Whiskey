@@ -1,9 +1,10 @@
 
 function New-WhiskeyZipArchive
 {
-    [Whiskey.Task('Zip')]
-    [Whiskey.RequiresPowerShellModule('Zip', Version='1.*', VersionParameterName='ZipVersion')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Zip')]
+    [Whiskey.RequiresPowerShellModule('Zip', Version='1.*', VersionParameterName='ZipVersion')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
