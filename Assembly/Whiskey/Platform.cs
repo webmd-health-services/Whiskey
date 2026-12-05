@@ -4,6 +4,7 @@ using System.Text;
 
 namespace Whiskey
 {
+    [Obsolete("This is now a Whiskey_Platform enum defined in Whiskey.psm1.")]
     [Flags]
     public enum Platform
     {

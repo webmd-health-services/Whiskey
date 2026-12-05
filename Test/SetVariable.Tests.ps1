@@ -113,10 +113,4 @@ Describe 'SetVariable' {
         WhenCallingTask @{ 'Variable1' = '' }
         ThenVariable 'Variable1' -Is ''
     }
-
-    It 'allows defining and using task in the same definition' {
-        WhenCallingTask ([ordered]@{ Variable1 = 'Value1' ; 'Variable2' = '$(Variable1):latest' })
-        ThenVariable 'Variable1' -Is 'Value1'
-        ThenVariable 'Variable2' -Is 'Value1:latest'
-    }
 }

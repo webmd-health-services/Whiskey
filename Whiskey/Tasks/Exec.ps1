@@ -1,7 +1,11 @@
 function Invoke-WhiskeyExec
 {
     [CmdletBinding()]
-    [Whiskey.Task('Exec', SupportsClean, SupportsInitialize, DefaultParameterName='Command')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Exec')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:DefaultParameterName', 'Command')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

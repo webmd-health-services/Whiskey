@@ -5,7 +5,7 @@ function Get-TaskArgument
     param(
         # The task who's arguments to get.
         [Parameter(Mandatory)]
-        [Whiskey.TaskAttribute] $Task,
+        [Whiskey_Task] $Task,
 
         # The properties from the tasks's YAML.
         [Parameter(Mandatory)]

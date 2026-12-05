@@ -1,8 +1,11 @@
 
-function Set-WhiskeyVariable 
+function Set-WhiskeyVariable
 {
     [CmdletBinding()]
-    [Whiskey.Task('SetVariable',SupportsClean,SupportsInitialize)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'SetVariable')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

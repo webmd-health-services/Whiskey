@@ -1,13 +1,13 @@
 
 function Publish-WhiskeyProGetAsset
 {
-    [Whiskey.Task('PublishProGetAsset')]
+    [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'PublishProGetAsset')]
+    [Diagnostics.CodeAnalysis.SuppressMessage('PSAvoidUsingPlainTextForPassword', '')]
     [Whiskey.RequiresPowerShellModule('ProGetAutomation',
                                         Version='3.*',
                                         VersionParameterName='ProGetAutomationVersion')]
-
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', '')]
-    [CmdletBinding()]
     param(
         # The context this task is operating in. Use `New-WhiskeyContext` to create context objects.
         [Whiskey.Context]$TaskContext,

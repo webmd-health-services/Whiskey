@@ -1,7 +1,8 @@
 function New-WhiskeyFile
 {
-    [Whiskey.Task('File')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'File')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
@@ -36,7 +37,7 @@ function New-WhiskeyFile
             (Get-Item $item).LastWriteTime = Get-Date
         }
 
-        if( $Content ) 
+        if( $Content )
         {
             Set-Content -Path $item -Value $Content
         }

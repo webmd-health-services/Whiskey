@@ -1,13 +1,18 @@
 
 function Invoke-WhiskeyNodeTask
 {
-    [Whiskey.Task('Node',SupportsClean,SupportsInitialize,Obsolete,ObsoleteMessage='The "Node" task is obsolete and will be removed in a future version of Whiskey. It''s functionality has been broken up into the "Npm" and "NodeLicenseChecker" tasks.')]
-    [Whiskey.RequiresTool('Node',PathParameterName='NodePath')]
+    [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Node')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
+    [Obsolete('The "Node" task is obsolete and will be removed in a future version of Whiskey. It''s functionality ' +
+        'has been broken up into the "Npm" and "NodeLicenseChecker" tasks.')]
     [Whiskey.RequiresNodeModule('license-checker', PathParameterName='LicenseCheckerPath',
         VersionParameterName='LicenseCheckerVersion')]
-    [Whiskey.RequiresNodeModule('nsp', PathParameterName='NspPath', VersionParameterName='PINNED_TO_NSP_2_7_0', 
+    [Whiskey.RequiresNodeModule('nsp', PathParameterName='NspPath', VersionParameterName='PINNED_TO_NSP_2_7_0',
         Version='2.7.0')]
-    [CmdletBinding()]
+    [Whiskey.RequiresTool('Node', PathParameterName='NodePath')]
     param(
         [Parameter(Mandatory)]
         # The context the task is running under.
@@ -58,7 +63,7 @@ function Invoke-WhiskeyNodeTask
     try
     {
 	$nodePath = Resolve-WhiskeyNodePath -BuildRoot $TaskContext.BuildRoot
-	
+
         Set-Item -Path 'env:PATH' -Value ('{0}{1}{2}' -f ($nodePath | Split-Path),[IO.Path]::PathSeparator,$env:PATH)
 
         Update-Progress -Status ('Installing NPM packages') -Step ($stepNum++)
@@ -126,7 +131,7 @@ Build:
         Write-WhiskeyDebug -Context $TaskContext -Message ('Converting license report.')
         # The default license checker report has a crazy format. It is an object with properties for each module.
         # Let's transform it to a more sane format: an array of objects.
-        [Object[]]$newReport = 
+        [Object[]]$newReport =
             $report |
             Get-Member -MemberType NoteProperty |
             Select-Object -ExpandProperty 'Name' |

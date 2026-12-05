@@ -94,7 +94,8 @@ Describe 'LoadTask' {
         GivenFile task.ps1 @'
     function script:MyTask
     {
-        [Whiskey.Task('Fubar')]
+        [ComponentModel.Composition.Export('Whiskey.Task')]
+        [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Fubar')]
         param(
             [Parameter(Mandatory)]
             [Whiskey.Context]$TaskContext,
@@ -117,7 +118,8 @@ Describe 'LoadTask' {
         GivenFile task.ps1 @'
     function MyTask
     {
-        [Whiskey.Task('Fubar')]
+        [ComponentModel.Composition.Export('Whiskey.Task')]
+        [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Fubar')]
         param(
             [Parameter(Mandatory)]
             [Whiskey.Context]$TaskContext,
@@ -141,7 +143,8 @@ Describe 'LoadTask' {
         GivenFile task.ps1 @'
     function script:MyTask
     {
-        [Whiskey.Task('Fubar')]
+        [ComponentModel.Composition.Export('Whiskey.Task')]
+        [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Fubar')]
         param(
             [Parameter(Mandatory)]
             [Whiskey.Context]$TaskContext,
@@ -171,7 +174,8 @@ Describe 'LoadTask' {
         GivenFile task.ps1 @'
     function script:MyTask
     {
-        [Whiskey.Task('Fubar')]
+        [ComponentModel.Composition.Export('Whiskey.Task')]
+        [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Fubar')]
         param(
             [Parameter(Mandatory)]
             [Whiskey.Context]$TaskContext,

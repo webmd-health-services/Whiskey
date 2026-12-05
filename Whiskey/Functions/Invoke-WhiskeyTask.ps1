@@ -167,17 +167,15 @@ function Invoke-WhiskeyTask
         return
     }
 
-    if( $task.Obsolete )
+    # PowerShell handles writing warnings when something has the `[Obsolete()]` attribute.
+    if ($task.Obsolete -and -not $task.ObsoleteMessage)
     {
-        $message = 'The "{0}" task is obsolete and shouldn''t be used.' -f $Name
-        if( $task.ObsoleteMessage )
-        {
-            $message = $task.ObsoleteMessage
-        }
+        $message = "The ""${Name}"" task is obsolete and shouldn''t be used."
         Write-WhiskeyWarning -Context $TaskContext -Message $message
     }
 
-    if( -not $task.Platform.HasFlag($script:currentPlatform) )
+    # Can't use HasFlag with PowerShell enums.
+    if (($task.Platform -band $script:currentPlatform) -ne $script:currentPlatform)
     {
         $msg = 'Unable to run task "{0}": it is only supported on the {1} platform(s) and we''re currently running on {2}.' -f `
                     $Name,$task.Platform,$script:currentPlatform

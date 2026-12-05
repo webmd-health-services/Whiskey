@@ -13,14 +13,14 @@ if( -not (Get-Variable -Name 'IsLinux' -ErrorAction Ignore) )
     $exportPlatformVars = $true
 }
 
-$WhiskeyPlatform = [Whiskey.Platform]::Windows
+$WhiskeyPlatform = 'Windows'
 if( $IsLinux )
 {
-    $WhiskeyPlatform = [Whiskey.Platform]::Linux
+    $WhiskeyPlatform = 'Linux'
 }
 elseif( $IsMacOS )
 {
-    $WhiskeyPlatform = [Whiskey.Platform]::MacOS
+    $WhiskeyPlatform = 'MacOS'
 }
 $downloadCachePath = Join-Path -Path $PSScriptRoot -ChildPath ('..\.output\.downloadcache-{0}' -f $WhiskeyPlatform)
 $downloadCachePath = [IO.Path]::GetFullPath($downloadCachePath)
@@ -762,7 +762,6 @@ $variablesToExport = & {
     'WhiskeyTestDownloadCachePath'
     'SuccessCommandScriptBlock'
     'FailureCommandScriptBlock'
-    'WhiskeyPlatform'
     'TestPSModulesDirectoryName'
     # PowerShell 5.1 doesn't have these variables so create them if they don't exist.
     if( $exportPlatformVars )

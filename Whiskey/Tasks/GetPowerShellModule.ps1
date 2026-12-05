@@ -1,7 +1,10 @@
 function Get-WhiskeyPowerShellModule
 {
     [CmdletBinding()]
-    [Whiskey.Task('GetPowerShellModule', SupportsClean, SupportsInitialize)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'GetPowerShellModule')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

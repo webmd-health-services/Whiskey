@@ -1,7 +1,9 @@
 function Remove-WhiskeyItem
 {
-    [Whiskey.Task('Delete',SupportsClean)]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Delete')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

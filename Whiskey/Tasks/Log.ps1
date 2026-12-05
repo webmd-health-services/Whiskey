@@ -2,7 +2,10 @@
 function Write-WhiskeyLog
 {
     [CmdletBinding()]
-    [Whiskey.Task('Log',SupportsClean,SupportsInitialize)]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Log')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsInitialize', $true)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$Context,
@@ -22,20 +25,20 @@ function Write-WhiskeyLog
         return
     }
 
-    $levels = 
-        $infoCmd.Parameters.GetEnumerator() | 
+    $levels =
+        $infoCmd.Parameters.GetEnumerator() |
         Where-Object { $_.Key -eq 'Level' } |
         Select-Object -ExpandProperty 'Value' |
         Select-Object -ExpandProperty 'Attributes' |
         Where-Object { $_ -is [Management.Automation.ValidateSetAttribute] } |
         Select-Object -ExpandProperty 'ValidValues'
-    
+
     if( -not $levels )
     {
         Stop-WhiskeyTask -Context $Context -Message ('We can''t seem to find the ValidateSet attribute on the Write-WhiskeyInfo function''s Level parameter. Somethign pretty bad has gone wrong.')
         return
     }
-        
+
     if( $Level -notin $levels )
     {
         Stop-WhiskeyTask -TaskContext $Context -Message ('Property "Level" has an invalid value, "{0}". Valid values are {1}.' -f $Level,($levels -join ", "))

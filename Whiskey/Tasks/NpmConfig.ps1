@@ -1,7 +1,11 @@
 
 function Invoke-WhiskeyNpmConfig
 {
-    [Whiskey.Task('NpmConfig',Obsolete,ObsoleteMessage='The "NpmConfig" task is obsolete. It will be removed in a future version of Whiskey. Please use the "Npm" task instead.')]
+    [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'NpmConfig')]
+    [Obsolete('The "NpmConfig" task is obsolete. It will be removed in a future version of Whiskey. Please use the ' +
+        '"Npm" task instead.')]
     [Whiskey.RequiresTool('Node',PathParameterName='NodePath',VersionParameterName='NodeVersion')]
     param(
         [Parameter(Mandatory)]

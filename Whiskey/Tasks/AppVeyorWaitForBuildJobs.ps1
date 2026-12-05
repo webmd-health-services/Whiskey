@@ -2,7 +2,8 @@
 function Wait-WhiskeyAppVeyorBuildJob
 {
     [CmdletBinding()]
-    [Whiskey.Task('AppVeyorWaitForBuildJobs')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'AppVeyorWaitForBuildJobs')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
@@ -20,7 +21,7 @@ function Wait-WhiskeyAppVeyorBuildJob
 
     Set-StrictMode -Version 'Latest'
     Use-CallerPreference -Cmdlet $PSCmdlet -SessionState $ExecutionContext.SessionState
-    
+
     if( -not (Test-Path -Path 'env:APPVEYOR') )
     {
         Stop-WhiskeyTask -TaskContext $TaskContext -Message ('Not running under AppVeyor.')
@@ -58,12 +59,12 @@ function Wait-WhiskeyAppVeyorBuildJob
         $build = $result.build
 
         # Skip this job.
-        $jobsToCheck = 
-            $build.jobs | 
+        $jobsToCheck =
+            $build.jobs |
             Where-Object { $_ } |
             Where-Object { $_.jobId -ne $myJobId }
 
-        $unfinishedJobs = 
+        $unfinishedJobs =
             $jobsToCheck |
             # Jobs currently running don't have a 'finished' member. Just in case that changes in the future, also check status.
             Where-Object { -not ($_ | Get-Member 'finished') -or $_.status -in $InProgressStatus } |
@@ -75,7 +76,7 @@ function Wait-WhiskeyAppVeyorBuildJob
                 }
                 $_
             }
-        
+
         if( $unfinishedJobs )
         {
             Start-Sleep -Milliseconds $CheckInterval.TotalMilliseconds

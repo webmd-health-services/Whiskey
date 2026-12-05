@@ -1,8 +1,10 @@
 
 function Publish-WhiskeyPowerShellScript
 {
-    [Whiskey.Task('PublishPowerShellScript')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'PublishPowerShellScript')]
+    [Diagnostics.CodeAnalysis.SuppressMessage('PSAvoidUsingPlainTextForPassword', '')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context] $TaskContext,
@@ -15,7 +17,6 @@ function Publish-WhiskeyPowerShellScript
         [Alias('RepositoryUri')]
         [String] $RepositoryLocation,
 
-        [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', '')]
         [String] $CredentialID,
 
         [String] $ApiKeyID

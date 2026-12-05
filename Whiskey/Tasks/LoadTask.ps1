@@ -1,8 +1,9 @@
 
 function Import-WhiskeyTask
 {
-    [Whiskey.Task('LoadTask')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'LoadTask')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
@@ -37,14 +38,18 @@ function Import-WhiskeyTask
         $newTasks = Get-WhiskeyTask | Where-Object { -not $knownTasks.ContainsKey($_.Name) }
         if( -not $newTasks )
         {
-            Stop-WhiskeyTask -TaskContext $TaskContext -Message ('File "{0}" contains no Whiskey tasks. Make sure:
+             $msg = "File ""${pathItem}"" contains no Whiskey tasks. Make sure:
 
 * the file contains a function
-* the function is scoped correctly (e.g. `function script:MyTask`)
-* the function has a `[Whiskey.Task(''MyTask'')]` attribute that declares the task''s name
-* a task with the same name hasn''t already been loaded
+* the function is scoped correctly (e.g. ``function script:MyTask``)
+* the function has a ``[ComponentModel.Composition.Export('Whiskey.Task')]`` attribute that labels the function as a
+  Whiskey build task
+* the function has a ``[ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'TASK_NAME')]`` attribute that
+  declares the task's name (if different than the function's name)
+* a task with the same name hasn't already been loaded
 
-See about_Whiskey_Writing_Tasks for more information.' -f $pathItem)
+See about_Whiskey_Writing_Tasks for more information."
+            Stop-WhiskeyTask -TaskContext $TaskContext -Message $msg
             return
         }
 

@@ -1,7 +1,8 @@
 
 function Copy-WhiskeyFile
 {
-    [Whiskey.Task('CopyFile')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'CopyFile')]
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

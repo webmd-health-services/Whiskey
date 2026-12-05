@@ -2,7 +2,8 @@
 function Set-WhiskeyVariableFromPowerShellDataFile
 {
     [CmdletBinding()]
-    [Whiskey.Task('SetVariableFromPowerShellDataFile')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'SetVariableFromPowerShellDataFile')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
@@ -30,7 +31,7 @@ function Set-WhiskeyVariableFromPowerShellDataFile
             [Object]$Variable,
 
             [hashtable]$Data,
-            
+
             [String]$ParentPropertyName = ''
         )
 

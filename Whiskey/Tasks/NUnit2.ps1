@@ -1,8 +1,10 @@
 function Invoke-WhiskeyNUnit2Task
 {
-    [Whiskey.Task('NUnit2', Platform='Windows')]
-    [Whiskey.RequiresNuGetPackage('NUnit.Runners', Version='2.*', PathParameterName='NUnitPath')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'NUnit2')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
+    [Whiskey.RequiresNuGetPackage('NUnit.Runners', Version='2.*', PathParameterName='NUnitPath')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context] $TaskContext,

@@ -2,7 +2,8 @@
 function Merge-WhiskeyFile
 {
     [CmdletBinding()]
-    [Whiskey.Task('MergeFile')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'MergeFile')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
@@ -47,9 +48,9 @@ function Merge-WhiskeyFile
 
     $relativePath = Resolve-Path -Path $DestinationPath -Relative
     $writer = [IO.File]::OpenWrite($relativePath)
-    try 
+    try
     {
-        Write-WhiskeyInfo -Context $TaskContext -Message $relativePath 
+        Write-WhiskeyInfo -Context $TaskContext -Message $relativePath
 
         # Move to the end of the file.
         $writer.Position = $writer.Length
@@ -58,8 +59,8 @@ function Merge-WhiskeyFile
         $addSeparator = (-not $Clear) -and ($writer.Length -gt 0)
 
         # Normalize the exclusion pattern so it works across platforms.
-        $Exclude = 
-            $Exclude | 
+        $Exclude =
+            $Exclude |
             ForEach-Object { $_ -replace '\\|/',[IO.Path]::DirectorySeparatorChar }
         foreach( $filePath in $Path )
         {
@@ -72,7 +73,7 @@ function Merge-WhiskeyFile
                     $excluded = $true
                     break
                 }
-                else 
+                else
                 {
                     Write-WhiskeyDebug -Context $TaskContext -Message ('"{0}" -notlike "{1}"' -f $filePath,$pattern)
                 }

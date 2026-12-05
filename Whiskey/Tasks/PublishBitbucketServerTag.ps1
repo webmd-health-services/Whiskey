@@ -2,7 +2,8 @@
 function Publish-WhiskeyBBServerTag
 {
     [CmdletBinding()]
-    [Whiskey.Task('PublishBitbucketServerTag')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'PublishBitbucketServerTag')]
     [Whiskey.RequiresPowerShellModule('BitbucketServerAutomation', Version='0.9.*',
         VersionParameterName='BitbucketServerAutomationVersion')]
     [Diagnostics.CodeAnalysis.SuppressMessage('PSAvoidUsingPlainTextForPassword', '')]
