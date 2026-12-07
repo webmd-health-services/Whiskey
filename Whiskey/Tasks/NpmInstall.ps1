@@ -1,9 +1,13 @@
 
 function Invoke-WhiskeyNpmInstall
 {
-    [Whiskey.Task('NpmInstall',SupportsClean,Obsolete,ObsoleteMessage='The "NpmInstall" task is obsolete. It will be removed in a future version of Whiskey. Please use the "Npm" task instead.')]
-    [Whiskey.RequiresTool('Node',PathParameterName='NodePath',VersionParameterName='NodeVersion')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'NpmInstall')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
+    [Obsolete('The "NpmInstall" task is obsolete. It will be removed in a future version of Whiskey. Please use the ' +
+        '"Npm" task instead.')]
+    [Whiskey.RequiresTool('Node',PathParameterName='NodePath',VersionParameterName='NodeVersion')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

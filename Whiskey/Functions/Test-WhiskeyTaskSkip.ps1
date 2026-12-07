@@ -86,10 +86,10 @@ function Test-WhiskeyTaskSkip
             [String] $PropertyName
         )
 
-        [Whiskey.Platform] $platform = [Whiskey.Platform]::Unknown
+        $platform = [Whiskey_Platform]::Unknown
         if (-not ([Enum]::TryParse($DesiredValue, [ref]$platform)))
         {
-            $validValues = [Enum]::GetValues([Whiskey.Platform]) | Where-Object { $_ -notin @( 'Unknown', 'All' ) }
+            $validValues = [Enum]::GetValues([Whiskey_Platform]) | Where-Object { $_ -notin @( 'Unknown', 'All' ) }
             $valuesList = $validValues -join '", "'
             $msg = "invalid platform ""${DesiredValue}"". Valid values are ""${valuesList}""."
             Stop-WhiskeyTask -TaskContext $Context -PropertyName $PropertyName -Message $msg

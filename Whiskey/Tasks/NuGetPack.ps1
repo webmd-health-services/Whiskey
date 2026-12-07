@@ -1,10 +1,13 @@
 
 function New-WhiskeyNuGetPackage
 {
-    [Whiskey.Task('NuGetPack', Platform='Windows', Obsolete,
-        ObsoleteMessage='The "NuGetPack" task is obsolete. It will be removed in a future version of Whiskey. Please use "nuget" commands instead.')]
-    [Whiskey.RequiresNuGetPackage('NuGet.CommandLine', Version='6.14.*', PathParameterName='NuGetPath')]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'NuGetPack')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
+    [Obsolete('The "NuGetPack" task is obsolete. It will be removed in a future version of Whiskey. Please use ' +
+        '"nuget" commands instead.')]
+    [Whiskey.RequiresNuGetPackage('NuGet.CommandLine', Version='6.14.*', PathParameterName='NuGetPath')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

@@ -2,7 +2,8 @@
 function Invoke-WhiskeyDotNet
 {
     [CmdletBinding()]
-    [Whiskey.Task('DotNet')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'DotNet')]
     [Whiskey.RequiresTool('DotNet', PathParameterName='DotNetPath', VersionParameterName='SdkVersion')]
     param(
         [Parameter(Mandatory)]

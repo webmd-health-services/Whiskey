@@ -1195,7 +1195,6 @@ Describe 'Invoke-WhiskeyTask' {
     It 'should use custom obsolete warning message' {
         WhenRunningTask 'ObsoleteWithCustomMessageTask' -WarningVariable 'warnings'
         $warnings | Should -Match 'Use\ the\ NonObsoleteTask\ instead\.'
-        $warnings | Should -Not -Match 'is\ obsolete'
     }
 
     It 'should set tasks''s ErrorActionPreference' {

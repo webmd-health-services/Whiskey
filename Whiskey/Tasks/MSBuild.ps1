@@ -1,11 +1,14 @@
 
 function Invoke-WhiskeyMSBuild
 {
-    [Whiskey.Task('MSBuild', SupportsClean, Platform='Windows')]
+    [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'MSBuild')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:Platform', 'Windows')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:SupportsClean', $true)]
     [Whiskey.RequiresPowerShellModule('VSSetup', Version='2.*', VersionParameterName='VSSetupVersion')]
     [Whiskey.RequiresNuGetPackage('NuGet.CommandLine', Version='6.14.*', VersionParameterName='NuGetVersion',
         PathParameterName='NuGetPath')]
-    [CmdletBinding()]
     param(
         [Whiskey.Context]$TaskContext,
 

@@ -1,6 +1,8 @@
 function Install-Node
 {
-    [Whiskey.Task('InstallNodeJs')]
+    [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'InstallNodeJs')]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,

@@ -185,19 +185,29 @@ if( $IsWindows )
     $nodeDirName = ''
 }
 
+[Flags()]
+enum Whiskey_Platform
+{
+    Unknown = 0x0
+    Windows = 0x1
+    Linux =   0x2
+    MacOS =   0x4
+    All = 0x1 -bor 0x2 -bor 0x4
+}
+
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseDeclaredVarsMoreThanAssignments', '')]
-$script:currentPlatform = [Whiskey.Platform]::Unknown
+$script:currentPlatform = [Whiskey_Platform]::Unknown
 if( $IsLinux )
 {
-    $script:currentPlatform = [Whiskey.Platform]::Linux
+    $script:currentPlatform = [Whiskey_Platform]::Linux
 }
 elseif( $IsMacOS )
 {
-    $script:currentPlatform = [Whiskey.Platform]::MacOS
+    $script:currentPlatform = [Whiskey_Platform]::MacOS
 }
 elseif( $IsWindows )
 {
-    $script:currentPlatform = [Whiskey.Platform]::Windows
+    $script:currentPlatform = [Whiskey_Platform]::Windows
 }
 
 # List of builtin, common property names.
@@ -231,6 +241,36 @@ $script:skipPropertyNames = @(
     $script:onlyOnPlatformPropertyName
     $script:unlessExistsPropertyName
 )
+
+class Whiskey_Task
+{
+    Whiskey_Task([String] $Name)
+    {
+        $this.Platform = [Whiskey_Platform]::All
+        $this.Name = $Name
+        $this.Aliases = @()
+    }
+
+    [String] $Name;
+
+    [String] $CommandName;
+
+    [Whiskey_Platform] $Platform;
+
+    [Collections.Generic.List[String]] $Aliases;
+
+    [bool] $WarnWhenUsingAlias;
+
+    [String] $DefaultParameterName;
+
+    [bool] $SupportsClean;
+
+    [bool] $SupportsInitialize;
+
+    [bool] $Obsolete;
+
+    [String] $ObsoleteMessage;
+}
 
 Write-Timing -Message ('Dot-sourcing files.')
 $count = 0

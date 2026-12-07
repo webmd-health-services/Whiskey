@@ -2,7 +2,8 @@
 function New-WhiskeyProGetUniversalPackage
 {
     [CmdletBinding()]
-    [Whiskey.Task('ProGetUniversalPackage')]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'ProGetUniversalPackage')]
     [Whiskey.RequiresPowerShellModule('ProGetAutomation',
                                         Version='3.*',
                                         VersionParameterName='ProGetAutomationVersion')]

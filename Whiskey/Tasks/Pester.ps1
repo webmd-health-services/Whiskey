@@ -1,9 +1,10 @@
 
 function Invoke-WhiskeyPesterTask
 {
-    [Whiskey.Task('Pester')]
-    [Whiskey.RequiresPowerShellModule('Pester', Version='5.*', ModuleInfoParameterName='PesterModuleInfo', SkipImport)]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Pester')]
+    [Whiskey.RequiresPowerShellModule('Pester', Version='5.*', ModuleInfoParameterName='PesterModuleInfo', SkipImport)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context] $TaskContext,

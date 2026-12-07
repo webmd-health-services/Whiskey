@@ -1,9 +1,10 @@
 
 function Invoke-WhiskeyPester4Task
 {
-    [Whiskey.Task('Pester4')]
-    [Whiskey.RequiresPowerShellModule('Pester', ModuleInfoParameterName='PesterModuleInfo', Version='4.*', SkipImport)]
     [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'Pester4')]
+    [Whiskey.RequiresPowerShellModule('Pester', ModuleInfoParameterName='PesterModuleInfo', Version='4.*', SkipImport)]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
@@ -29,7 +30,7 @@ function Invoke-WhiskeyPester4Task
 
     if( $Exclude )
     {
-        $Exclude = $Exclude | Convert-WhiskeyPathDirectorySeparator 
+        $Exclude = $Exclude | Convert-WhiskeyPathDirectorySeparator
     }
 
     if( -not $Script )
@@ -169,7 +170,7 @@ function Invoke-WhiskeyPester4Task
 
         Invoke-Pester @Parameter
     }
-    
+
     if( -not $NoJob )
     {
         $result = $result | Receive-Job -Wait -AutoRemoveJob -InformationAction Ignore

@@ -1,11 +1,14 @@
 
 function Invoke-WhiskeyNodeNspCheck
 {
-    [Whiskey.Task('NodeNspCheck', Obsolete,
-        ObsoleteMessage='The "NodeNspCheck" task is obsolete and will be removed in a future version of Whiskey. Please use the "Npm" task instead. The NSP project shut down in September 2018 and was replaced with the `npm audit` command.')]
+    [CmdletBinding()]
+    [ComponentModel.Composition.Export('Whiskey.Task')]
+    [ComponentModel.Composition.ExportMetadata('Whiskey:TaskName', 'NodeNspCheck')]
+    [Obsolete('The "NodeNspCheck" task is obsolete and will be removed in a future version of Whiskey. The NSP ' +
+        'project shut down in September 2018 and was replaced with the `npm audit` command. Use the "InstallNodeJs" ' +
+        'task instead and and `npm audit` command to whiskey.yml instead.')]
     [Whiskey.RequiresTool('Node', PathParameterName='NodePath', VersionParameterName='NodeVersion')]
     [Whiskey.RequiresNodeModule('nsp', PathParameterName='NspPath')]
-    [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
         [Whiskey.Context]$TaskContext,
